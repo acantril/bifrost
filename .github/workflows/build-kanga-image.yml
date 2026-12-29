@@ -9,7 +9,7 @@ on:
       image_tag:
         description: "Tag to publish to ghcr.io/acantril/bifrost"
         required: false
-        default: "v2.9.1-kanga.1"
+        default: "v2.9.1-kanga.2"
 
 permissions:
   contents: read
@@ -52,13 +52,13 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/bifrost:${{ inputs.image_tag || 'v2.9.1-kanga.1' }}
+            ghcr.io/${{ github.repository_owner }}/bifrost:${{ inputs.image_tag || 'v2.9.1-kanga.2' }}
           build-args: |
-            VERSION=2.9.1-kanga.1
+            VERSION=2.9.1-kanga.2
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Print published digest
         run: |
           echo "Published digest: ${{ steps.build.outputs.digest }}"
-          echo "Full ref: ghcr.io/${{ github.repository_owner }}/bifrost:${{ inputs.image_tag || 'v2.9.1-kanga.1' }}@${{ steps.build.outputs.digest }}"
+          echo "Full ref: ghcr.io/${{ github.repository_owner }}/bifrost:${{ inputs.image_tag || 'v2.9.1-kanga.2' }}@${{ steps.build.outputs.digest }}"
