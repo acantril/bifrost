@@ -371,6 +371,13 @@ func (s *BifrostHTTPServer) loadBuiltinPlugins(ctx context.Context) error {
 	// after this builtin and never get a chance to pick the provider first).
 	s.Config.SetPluginOrderInfo(modelcatalogresolver.PluginName, schemas.Ptr(schemas.PluginPlacementPostBuiltin), schemas.Ptr(math.MaxInt))
 
+	// 11. LiveWS (metadata-only real-time start/end events over /ws after governance & routing).
+	if s.WebSocketHandler != nil {
+		livePlugin := newLiveWSPlugin(s.WebSocketHandler)
+		s.Config.ReloadPlugin(livePlugin)
+		s.Config.SetPluginOrderInfo(liveWSPluginName, schemas.Ptr(schemas.PluginPlacementPostBuiltin), schemas.Ptr(math.MaxInt))
+	}
+
 	return nil
 }
 
